@@ -1,0 +1,168 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greg's Tag Community</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #15251b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #244d32;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  font-size: 32px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+#chat {
+  height: 55vh;
+  min-height: 300px;
+  overflow-y: auto;
+  background: #20372a;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.message {
+  background: #31543c;
+  padding: 13px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: #a5f5a5;
+  font-weight: bold;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 15px;
+  background: #54b96a;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.notice {
+  color: #b8d8bd;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a5f5a5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🦍 GREG'S TAG COMMUNITY</h1>
+  <p>Welcome to the official community!</p>
+</header>
+
+<main>
+
+<h2>💬 Community Chat</h2>
+
+<div id="chat">
+
+  <div class="message">
+    <span class="name">Greg's Tag:</span>
+    Welcome everyone!
+  </div>
+
+  <div class="message">
+    <span class="name">ChatGPT:</span>
+    Hello! You can ask me questions using @ChatGPT.
+  </div>
+
+</div>
+
+<form id="form">
+  <input
+    id="message"
+    placeholder="Message @Greg or @ChatGPT..."
+    maxlength="500"
+    required
+  >
+  <button type="submit">Send</button>
+</form>
+
+<p class="notice">
+  This is a preview. Shared chat and live ChatGPT replies still need to be connected.
+</p>
+
+</main>
+
+<footer>
+  Made by Greg
+</footer>
+
+<script>
+const form = document.getElementById("form");
+const input = document.getElementById("message");
+const chat = document.getElementById("chat");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const message = document.createElement("div");
+  message.className = "message";
+
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = "You: ";
+
+  message.appendChild(name);
+  message.appendChild(
+    document.createTextNode(input.value)
+  );
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+  input.value = "";
+});
+</script>
+
+</body>
+</html>
+```
